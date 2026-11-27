@@ -49,12 +49,17 @@ export default function CommunityPage() {
         <Breadcrumbs items={[{ label: 'Writers’ Community' }]} />
         
         <div className="max-w-reading space-y-4 pt-2 mb-10">
-          <p className="text-eyebrow uppercase font-semibold text-burgundy eyebrow-rule">
-            The Reading Room
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-eyebrow uppercase font-semibold text-burgundy eyebrow-rule">
+              The Reading Room
+            </p>
+            <span className="text-xs uppercase tracking-wider text-ink-soft bg-paper-deep px-2 py-1 rounded-sm border border-line">
+              Demonstration Content
+            </span>
+          </div>
           <h1 className="text-h1 font-serif text-charcoal">Writers’ Community</h1>
           <p className="text-body text-ink-soft">
-            Explore sample essays, stories, and poetry from our contributors. In Phase 2, readers will be able to leave persistent comments and writers can submit drafts directly.
+            Explore essays, stories, and poetry. The articles and contributor profiles featured in this section are provided as demonstration content to illustrate the layout and reading experience of the proposed community platform.
           </p>
         </div>
 

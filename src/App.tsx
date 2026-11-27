@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 
 // Layout
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { PageTransition } from '@/components/shared/Motion';
 
 // Pages
 import HomePage from '@/pages/HomePage';
@@ -28,38 +30,50 @@ function ScrollToTop() {
   return null;
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
+        <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
+        <Route path="/books" element={<PageTransition><BooksPage /></PageTransition>} />
+        <Route path="/books/:slug" element={<PageTransition><BookDetailPage /></PageTransition>} />
+        <Route path="/publishing-services" element={<PageTransition><ServicesPage /></PageTransition>} />
+        <Route path="/community" element={<PageTransition><CommunityPage /></PageTransition>} />
+        <Route path="/community/:slug" element={<PageTransition><ArticlePage /></PageTransition>} />
+        <Route path="/writers/:username" element={<PageTransition><WriterProfilePage /></PageTransition>} />
+        <Route path="/events" element={<PageTransition><EventsPage /></PageTransition>} />
+        <Route path="/events/:slug" element={<PageTransition><EventDetailPage /></PageTransition>} />
+        <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+        <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-paper text-charcoal selection:bg-burgundy/20">
-        
-        {/* Prototype Pitch Banner */}
-        <div className="bg-charcoal text-paper py-2 px-4 text-center text-xs tracking-widest uppercase font-medium">
-          Concept Prototype — Independent Project Built for Jollie Publication Internship Pitch
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTop />
+        <div className="min-h-screen flex flex-col bg-paper text-charcoal selection:bg-burgundy/20">
+          
+          {/* Prototype Pitch Banner */}
+          <div className="bg-charcoal text-paper py-2 px-4 text-center text-xs tracking-widest uppercase font-medium">
+            Concept Prototype — Independent Project Built for Jollie Publication Internship Pitch
+          </div>
+
+          <Navbar />
+          
+          <main className="flex-1">
+            <AnimatedRoutes />
+          </main>
+
+          <Footer />
         </div>
-
-        <Navbar />
-        
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/books" element={<BooksPage />} />
-            <Route path="/books/:slug" element={<BookDetailPage />} />
-            <Route path="/publishing-services" element={<ServicesPage />} />
-            <Route path="/community" element={<CommunityPage />} />
-            <Route path="/community/:slug" element={<ArticlePage />} />
-            <Route path="/writers/:username" element={<WriterProfilePage />} />
-            <Route path="/events" element={<EventsPage />} />
-            <Route path="/events/:slug" element={<EventDetailPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </main>
-
-        <Footer />
-      </div>
-    </BrowserRouter>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

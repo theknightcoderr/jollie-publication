@@ -18,6 +18,7 @@ import { EventsFeature } from '@/components/home/EventsFeature';
 import { AboutPreview } from '@/components/home/AboutPreview';
 import { LoadingState } from '@/components/shared/LoadingState';
 import { Container } from '@/components/layout/Container';
+import { Reveal } from '@/components/shared/Motion';
 
 export default function HomePage() {
   useDocumentTitle('Independent Publishing House & Literary Community');
@@ -62,12 +63,24 @@ export default function HomePage() {
         </Container>
       ) : (
         <>
-          <FeaturedPublications books={books} />
-          <CommunityIntro articles={articles} writersMap={writersMap} />
-          <ServicesPreview services={services} />
-          <FeaturedAuthors writers={writers} />
-          <EventsFeature event={featuredEvent} />
-          <AboutPreview />
+          <Reveal>
+            <FeaturedPublications books={books} />
+          </Reveal>
+          <Reveal>
+            <CommunityIntro articles={articles} writersMap={writersMap} />
+          </Reveal>
+          <Reveal>
+            <ServicesPreview services={services} />
+          </Reveal>
+          <Reveal>
+            <FeaturedAuthors writers={writers} />
+          </Reveal>
+          <Reveal>
+            <EventsFeature event={featuredEvent} />
+          </Reveal>
+          <Reveal>
+            <AboutPreview />
+          </Reveal>
         </>
       )}
     </div>

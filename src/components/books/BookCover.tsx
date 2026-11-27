@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 interface BookCoverProps {
   title: string;
   subtitle?: string;
@@ -26,8 +28,10 @@ export function BookCover({
   const scheme = palettes[hash % palettes.length];
 
   return (
-    <div
-      className={`aspect-[2/3] w-full rounded-sm ${scheme.bg} ${scheme.text} p-5 flex flex-col justify-between border border-line relative overflow-hidden select-none shadow-sm ${className}`}
+    <motion.div
+      whileHover={{ y: -6, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }}
+      whileTap={{ scale: 0.985 }}
+      className={`aspect-[2/3] w-full rounded-sm ${scheme.bg} ${scheme.text} p-5 flex flex-col justify-between border border-line relative overflow-hidden select-none shadow-sm hover:shadow-md transition-shadow ${className}`}
       role="img"
       aria-label={`Book cover for ${title} by ${authorName}`}
     >
@@ -59,6 +63,6 @@ export function BookCover({
           <span className={`font-serif italic text-[11px] ${scheme.accent}`}>Jollie</span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
